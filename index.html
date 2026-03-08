@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trackside Cafe Staff Meeting Notes</title>
+  <style>
+    :root{
+      --bg:#f5f1ea;
+      --paper:#fffdf9;
+      --ink:#2f2a24;
+      --muted:#6f665d;
+      --rail:#7a1f1f;
+      --rail-dark:#541414;
+      --gold:#d4a24c;
+      --cream:#f2e7d4;
+      --line:#ddd2c4;
+      --ok:#2c6e49;
+    }
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background:linear-gradient(180deg, rgba(122,31,31,.08), rgba(212,162,76,.08)), var(--bg);
+      color:var(--ink);
+      line-height:1.55;
+    }
+    .wrap{
+      max-width:1000px;
+      margin:40px auto;
+      padding:0 20px 40px;
+    }
+    .card{
+      background:var(--paper);
+      border:1px solid var(--line);
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:0 18px 40px rgba(0,0,0,.10);
+    }
+    .hero{
+      background:linear-gradient(135deg, rgba(84,20,20,.98), rgba(122,31,31,.95) 55%, rgba(212,162,76,.92));
+      color:#fff;
+      padding:40px 34px 30px;
+    }
+    .eyebrow{
+      display:inline-block;
+      padding:6px 12px;
+      border:1px solid rgba(255,255,255,.25);
+      border-radius:999px;
+      font-size:.82rem;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      background:rgba(255,255,255,.08);
+      margin-bottom:14px;
+    }
+    h1{
+      margin:0 0 8px;
+      font-size:2.2rem;
+      line-height:1.08;
+    }
+    .subtitle{
+      margin:0;
+      max-width:700px;
+      color:rgba(255,255,255,.92);
+      font-size:1.02rem;
+    }
+    .content{
+      padding:30px 34px 36px;
+    }
+    .section{
+      margin:0 0 26px;
+      padding:22px 22px 18px;
+      background:linear-gradient(180deg, #fffdf9, #fbf7f1);
+      border:1px solid var(--line);
+      border-radius:14px;
+    }
+    .section h2{
+      margin:0 0 12px;
+      color:var(--rail-dark);
+      font-size:1.2rem;
+      border-bottom:2px solid var(--cream);
+      padding-bottom:8px;
+    }
+    .section p{
+      margin:0 0 10px;
+    }
+    .lead{
+      font-size:1.03rem;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:16px;
+      margin-top:14px;
+    }
+    .mini{
+      background:#fff;
+      border:1px solid var(--line);
+      border-left:5px solid var(--gold);
+      border-radius:12px;
+      padding:14px 14px 10px;
+    }
+    .mini h3{
+      margin:0 0 8px;
+      color:var(--rail-dark);
+      font-size:1rem;
+    }
+    ul{
+      margin:8px 0 0 18px;
+      padding:0;
+    }
+    li{ margin:0 0 8px; }
+    .rules{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:12px;
+      margin:12px 0 0;
+    }
+    .rule{
+      background:var(--cream);
+      border:1px solid #e2d5c3;
+      border-radius:12px;
+      padding:12px;
+      font-weight:600;
+      color:var(--rail-dark);
+      text-align:center;
+    }
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:14px;
+      background:#fff;
+      border-radius:12px;
+      overflow:hidden;
+    }
+    th, td{
+      padding:12px 10px;
+      border-bottom:1px solid #ece3d8;
+      text-align:left;
+      vertical-align:top;
+    }
+    th{
+      background:var(--cream);
+      color:var(--rail-dark);
+      font-size:.95rem;
+    }
+    tr:last-child td{
+      border-bottom:none;
+    }
+    .ticket{
+      margin-top:14px;
+      padding:16px 18px;
+      border-radius:12px;
+      background:#2c2c2c;
+      color:#f8f8f8;
+      font-family:Consolas, Monaco, monospace;
+      white-space:pre-line;
+      border:1px solid #111;
+    }
+    .note{
+      margin-top:12px;
+      padding:14px 16px;
+      border-radius:12px;
+      background:#eef7f1;
+      border-left:5px solid var(--ok);
+      color:#214f36;
+      font-weight:600;
+    }
+    .footer{
+      text-align:center;
+      color:var(--muted);
+      font-size:.92rem;
+      padding:4px 0 0;
+    }
+    .footer a{
+      color:var(--rail);
+      text-decoration:none;
+      font-weight:700;
+    }
+    .footer a:hover{
+      text-decoration:underline;
+    }
+    @media (max-width: 760px){
+      .wrap{ margin:18px auto; padding:0 12px 24px; }
+      .hero{ padding:28px 22px 22px; }
+      .content{ padding:20px 22px 24px; }
+      .grid, .rules{ grid-template-columns:1fr; }
+      h1{ font-size:1.8rem; }
+      th, td{ font-size:.94rem; }
+    }
+    @media print{
+      body{ background:#fff; }
+      .wrap{ max-width:none; margin:0; padding:0; }
+      .card{ box-shadow:none; border:none; }
+      .section{ break-inside:avoid; }
+      a{ color:inherit; text-decoration:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <header class="hero">
+        <div class="eyebrow">Trackside Cafe • General Staff Meeting</div>
+        <h1>Attention to Detail, Clear Communication, and a Shared Ticket System</h1>
+        <p class="subtitle">
+          A practical meeting guide focused on cleaner service, fewer mistakes, smoother kitchen communication,
+          and standardized abbreviations staff can actually remember.
+        </p>
+      </header>
+
+      <main class="content">
+        <section class="section">
+          <h2>Meeting Purpose</h2>
+          <p class="lead">
+            The goal is to improve daily consistency, reduce avoidable mistakes, strengthen communication between
+            servers and kitchen staff, and build one logical abbreviation system everyone uses the same way.
+          </p>
+          <p>
+            Restaurants feel professional when the small things are handled automatically. Clean tables, accurate
+            tickets, fast clarification, and repeatable habits matter more than heroic last-second fixes.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Attention to Detail Standards</h2>
+          <div class="grid">
+            <div class="mini">
+              <h3>Dining Room</h3>
+              <ul>
+                <li>Wipe tables fully, including edges and seat-side spills.</li>
+                <li>Keep sugar caddies clean, filled, and facing neatly.</li>
+                <li>Check salt and pepper for fullness and stickiness.</li>
+                <li>Keep menus clean, flat, and presentable.</li>
+                <li>Sweep visible crumbs and debris during service, not just after.</li>
+              </ul>
+            </div>
+            <div class="mini">
+              <h3>Drink Service</h3>
+              <ul>
+                <li>Do not let coffee sit empty when a refill is expected.</li>
+                <li>Refill water before guests have to ask.</li>
+                <li>Bring napkins, straws, and missing basics immediately.</li>
+                <li>Watch for stalled tables that need follow-up.</li>
+              </ul>
+            </div>
+            <div class="mini">
+              <h3>Order Accuracy</h3>
+              <ul>
+                <li>Confirm egg style before leaving the table.</li>
+                <li>Confirm meat choice when the meal includes one.</li>
+                <li>Confirm hash browns, potatoes, fries, or side choice.</li>
+                <li>Confirm toast or bread details when applicable.</li>
+              </ul>
+            </div>
+            <div class="mini">
+              <h3>Mindset</h3>
+              <ul>
+                <li>Small misses stack up fast and become bad service.</li>
+                <li>One quick check saves remakes, delays, and frustration.</li>
+                <li>Cleanliness and detail should be continuous habits.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="note">A 10-second check at the table is cheaper than a 5-minute remake in the kitchen.</div>
+        </section>
+
+        <section class="section">
+          <h2>Server and Kitchen Communication</h2>
+          <div class="grid">
+            <div class="mini">
+              <h3>Servers Should</h3>
+              <ul>
+                <li>Use standard abbreviations on every ticket.</li>
+                <li>Avoid full-sentence notes unless absolutely necessary.</li>
+                <li>Mark substitutions and add-ons clearly.</li>
+                <li>Verbally confirm unusual requests with the kitchen.</li>
+              </ul>
+            </div>
+            <div class="mini">
+              <h3>Kitchen Should</h3>
+              <ul>
+                <li>Ask immediately when a ticket is unclear.</li>
+                <li>Repeat back unusual changes if needed.</li>
+                <li>Flag messy or inconsistent tickets so the system can improve.</li>
+              </ul>
+            </div>
+          </div>
+          <p>
+            The point is not writing more. It is writing less, but writing it the same way every time.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Shared Abbreviation Rules</h2>
+          <p>To keep tickets readable, the abbreviation system should follow the same logic across breakfast, sandwiches, and modifiers.</p>
+          <div class="rules">
+            <div class="rule">Use 2 to 4 letters max</div>
+            <div class="rule">Make it obvious at a glance</div>
+            <div class="rule">Use one standard version only</div>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Item</th>
+                <th>Abbreviation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Breakfast</td><td>2 Eggs &amp; Toast</td><td>2ET</td></tr>
+              <tr><td>Breakfast</td><td>2 Eggs, Hash Browns, Toast</td><td>2EHB</td></tr>
+              <tr><td>Breakfast</td><td>2 Eggs, Meat &amp; Toast</td><td>2EMT</td></tr>
+              <tr><td>Breakfast</td><td>2 Eggs, Meat, Potatoes &amp; Toast</td><td>2EMP</td></tr>
+              <tr><td>Breakfast</td><td>Corned Beef Hash</td><td>CBH</td></tr>
+              <tr><td>Breakfast</td><td>Biscuits &amp; Gravy</td><td>BG</td></tr>
+              <tr><td>Pancakes / Toast</td><td>Short Stack</td><td>SS</td></tr>
+              <tr><td>Pancakes / Toast</td><td>Full Stack</td><td>FS</td></tr>
+              <tr><td>Pancakes / Toast</td><td>French Toast</td><td>FT</td></tr>
+              <tr><td>Pancakes / Toast</td><td>Add Fruit</td><td>+FR</td></tr>
+              <tr><td>Omelettes</td><td>Lumberjack</td><td>LJ</td></tr>
+              <tr><td>Omelettes</td><td>Western</td><td>WST</td></tr>
+              <tr><td>Omelettes</td><td>Ham &amp; Cheese</td><td>HC</td></tr>
+              <tr><td>Omelettes</td><td>Veggie</td><td>VG</td></tr>
+              <tr><td>Omelettes</td><td>Farmers</td><td>FRM</td></tr>
+              <tr><td>Omelettes</td><td>Irish</td><td>IR</td></tr>
+              <tr><td>Sandwiches</td><td>Grilled Cheese</td><td>GC</td></tr>
+              <tr><td>Sandwiches</td><td>Cheeseburger</td><td>CB</td></tr>
+              <tr><td>Sandwiches</td><td>BLT</td><td>BLT</td></tr>
+              <tr><td>Sandwiches</td><td>Patty Melt</td><td>PM</td></tr>
+              <tr><td>Sandwiches</td><td>Flint Style Coney</td><td>FC</td></tr>
+              <tr><td>Sandwiches</td><td>Fish Sandwich</td><td>FSH</td></tr>
+              <tr><td>Sandwiches</td><td>Grilled Chicken Deluxe</td><td>GCD</td></tr>
+              <tr><td>Specialty</td><td>Pulled Pork</td><td>PP</td></tr>
+              <tr><td>Specialty</td><td>Fried Bologna</td><td>FB</td></tr>
+              <tr><td>Specialty</td><td>Cuban Panini</td><td>CP</td></tr>
+              <tr><td>Specialty</td><td>Turkey Reuben</td><td>TR</td></tr>
+              <tr><td>Specialty</td><td>Ham Swiss Panini</td><td>HSP</td></tr>
+              <tr><td>Specialty</td><td>Smash Burger</td><td>SMB</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section">
+          <h2>Common Modifiers</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Modifier</th>
+                <th>Abbreviation</th>
+                <th>Modifier</th>
+                <th>Abbreviation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Over Easy</td><td>OE</td><td>No Onion</td><td>NO ON</td></tr>
+              <tr><td>Over Medium</td><td>OM</td><td>No Tomato</td><td>NO TOM</td></tr>
+              <tr><td>Over Hard</td><td>OH</td><td>Add Bacon</td><td>+BAC</td></tr>
+              <tr><td>Scrambled</td><td>SCR</td><td>Add Cheese</td><td>+CH</td></tr>
+              <tr><td>Hash Browns</td><td>HB</td><td>Add Jalapeños</td><td>+JAL</td></tr>
+            </tbody>
+          </table>
+
+          <div class="ticket">2ET
+OE
+HB
++BAC</div>
+          <p><strong>Meaning:</strong> Two eggs over easy, toast, hash browns, add bacon.</p>
+
+          <div class="ticket">LJ
+SCR
+HB
++JAL</div>
+          <p><strong>Meaning:</strong> Lumberjack omelette, scrambled eggs, hash browns, add jalapeños.</p>
+        </section>
+
+        <section class="section">
+          <h2>Standard Ticket Format</h2>
+          <p>To keep tickets consistent, write them in the same order every time:</p>
+          <ul>
+            <li>Main item</li>
+            <li>Egg style or cook style</li>
+            <li>Side</li>
+            <li>Modifiers</li>
+          </ul>
+          <p>This makes tickets easier to scan, easier to teach, and easier to fix when something goes wrong.</p>
+        </section>
+
+        <section class="section">
+          <h2>Action Plan</h2>
+          <ul>
+            <li>Start using standardized abbreviations on every ticket.</li>
+            <li>Coach staff on table checks and refill habits during shifts.</li>
+            <li>Verbally confirm unusual modifications with the kitchen.</li>
+            <li>Review problem tickets and clean up confusing patterns.</li>
+            <li>Adjust the abbreviation list only if the whole team agrees to the change.</li>
+          </ul>
+        </section>
+
+        <section class="section">
+          <h2>Final Note</h2>
+          <p>
+            Guests feel the difference when service is clean, clear, and consistent.
+          </p>
+          <p>
+            Better details create better flow. Better flow creates better service. Better service keeps people coming back.
+          </p>
+        </section>
+
+        <div class="footer">
+          Trackside Cafe resources:
+          <a href="https://bearicide.github.io/trackside-cafe" target="_blank" rel="noopener noreferrer">bearicide.github.io/trackside-cafe</a>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
